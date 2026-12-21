@@ -6,11 +6,9 @@ include(tests/target.cmake)
 # The project() name is the library name, the CMake target name and the submodule folder name
 project(lib-PT6302 CXX)
 
-# Header-only library. A library with .cpp sources : add_library(${PROJECT_NAME} STATIC src/<name>.cpp) and PUBLIC
-# instead of INTERFACE below.
-add_library(${PROJECT_NAME} INTERFACE)
-target_include_directories(${PROJECT_NAME} INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/src)
-target_compile_features(${PROJECT_NAME} INTERFACE cxx_std_17)
+add_library(${PROJECT_NAME} STATIC src/pt6302.cpp)
+target_include_directories(${PROJECT_NAME} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_17)
 
 # The library's own tests, only when it is the top-level project, not as a submodule of an application.
 # Optional, see tests/CMakeLists.txt : TESTS_LINK_LIBRARIES, TESTS_TARGET_LINK_LIBRARIES
